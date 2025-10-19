@@ -7,6 +7,10 @@
 
 import Foundation
 
-public struct PageResponse: Codable {
+struct GetPageResponse: Codable {
     let getPage: Page
+}
+
+struct ListPagesResponse: Codable {
+    let listPages: [Page]
 }

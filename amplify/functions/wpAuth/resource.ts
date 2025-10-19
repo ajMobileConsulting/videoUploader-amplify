@@ -1,0 +1,11 @@
+import { defineFunction, secret } from "@aws-amplify/backend";
+
+export const wpAuth = defineFunction({
+    name: 'wpAuth',
+    entry: './handler.ts',
+    timeoutSeconds: 15, // ⬅️ increase timeout (default is 3)
+    environment: {
+        API_ENDPOINT: "https://staging.beadformations.com/wp-json/wp/v2/pages/",
+        JWT_TOKEN: secret("WP_JWT")
+    }
+});

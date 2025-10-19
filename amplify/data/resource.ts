@@ -1,4 +1,6 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
+import { wpAuth } from "../functions/wpAuth/resource";
+import { getPageFunction } from "../functions/getPageFunction/resource";
 
 /*== STEP 1 ===============================================================
 The section below creates a Todo database table with a "content" field. Try
@@ -7,50 +9,40 @@ specifies that any user authenticated via an API key can "create", "read",
 "update", and "delete" any "Todo" records.
 =========================================================================*/
 const schema = a.schema({
-  // Todo: a
-  //   .model({
-  //     content: a.string(),
-  //     isDone: a.boolean().required()
-  //   })
-  //   .authorization(allow => [allow.publicApiKey()]),
-
-    // WPPost: a.customType({
-    //   id: a.integer(),
-    //   date: a.date(),
-    //   date_gmt: a.datetime(),
-    //   title: a.string(),
-    //   content: a.string()
-    // }),
-  //   Post: a.customType({
-  //   title: a.string(),
-  //   content: a.string(),
-  //   author: a.string().required(),
-  // }),
-  
+  PublishedStatus: a.enum(['PUBLISH', 'FUTURE', 'DRAFT', 'PENDING', 'PRIVATE']),
+  ParsedContent: a.customType({
+    figure: a.string(),
+    listItems: a.ref('ParcesContentListItem').array(),
+    blockQuotes: a.ref('ParsedContentBlockQuote').array()
+  }),
+  ParcesContentListItem: a.customType({
+    text: a.string()
+  }),
+  ParsedContentBlockQuote: a.customType({
+    text: a.string()
+  }),
   Page: a.customType({
     id: a.integer(),
     date: a.string(),
     date_gmt: a.string(),
     title: a.string(),
-    content: a.string()
+    content: a.ref('ParsedContent'),
+    status:  a.enum(['publish', 'future', 'draft', 'pending', 'private'])
   }),
 
   getPage: a
     .query()
     .arguments({ id: a.id().required() })
-    .returns(a.ref("Page")) 
+    .returns(a.ref("Page"))
     .authorization(allow => [allow.publicApiKey()])
     .handler(
-      a.handler.custom({
-        dataSource: "BeadFormations",
-        entry: "./getPage.js",
-      })
+      a.handler.function(getPageFunction)
     ),
 
-      listPages: a
+  listPages: a
     .query()
-  //  .arguments({ id: a.id().required() })
-    .returns(a.ref("Page").array()) 
+    //  .arguments({ id: a.id().required() })
+    .returns(a.ref("Page").array())
     .authorization(allow => [allow.publicApiKey()])
     .handler(
       a.handler.custom({
@@ -59,21 +51,23 @@ const schema = a.schema({
       })
     ),
 
-    /*=======
-  //   listPages: a
-  //   .query()
-  // .returns(a.ref("Page").array())
-  // .authorization((allow) => [allow.publicApiKey()])
-  // .handler(a.handler.custom({
-  //   dataSource: "BeadFormations",
-  //   entry: "./listPages.js",
-  // }))
+  updatePage: a
+    .mutation()
+    .arguments({
+      id: a.id().required(),
+      title: a.string(),
+      content: a.string(),
+      status:  a.enum(['publish', 'future', 'draft', 'pending', 'private'])
+    })
+    .returns(a.ref("Page"))
+    .authorization(allow => [allow.publicApiKey()])
+    .handler(
+      a.handler.function(wpAuth)
+    ),
 
-
-
-
-     Mutations
-    =========*/
+  /*=======
+   Mutations
+  =========*/
 
 });
 
@@ -103,7 +97,7 @@ Go to your frontend source code. From your client-side code, generate a
 Data client to make CRUDL requests to your table. (THIS SNIPPET WILL ONLY
 WORK IN THE FRONTEND CODE FILE.)
 
-Using JavaScript or Next.js React Server Components, Middleware, Server 
+Using JavaScript or Next.js React Server Components, Middleware, Server
 Actions or Pages Router? Review how to generate Data clients for those use
 cases: https://docs.amplify.aws/gen2/build-a-backend/data/connect-to-API/
 =========================================================================*/

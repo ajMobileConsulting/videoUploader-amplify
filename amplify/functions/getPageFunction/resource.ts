@@ -9,3 +9,11 @@ export const getPageFunction = defineFunction({
         JWT_TOKEN: secret("WP_JWT")
     }
 });
+
+/*
+,
+      bundling: {
+    nodeModules: ['cheerio'], // ✅ ensure cheerio is bundled
+    externalModules: [],      // ✅ don’t exclude anything
+  },
+  */

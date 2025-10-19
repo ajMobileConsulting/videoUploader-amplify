@@ -1,5 +1,5 @@
 //
-//  PageViewModel.swift
+//  WPPageListViewModel.swift
 //  videoUploader-amplify
 //
 //  Created by Alexander Jackson on 10/15/25.
@@ -10,16 +10,12 @@ import Combine
 import Foundation
 
 class WPPageListViewModel: ObservableObject {
-    enum State {
-        case idle
-        case loading
-        case loaded([Page])
-        case error(String)
-    }
-    @Published var pages: State = .idle
+   
+    @Published var pages: LoadingState<[Page]> = .idle
     
     @MainActor
     func fetchPagesList() async {
+        pages = .loading
         let request = GraphQLRequest<String>(
             document: """
                 query ListPages {
@@ -33,7 +29,6 @@ class WPPageListViewModel: ObservableObject {
                     }
                 }
                 """,
-//            variables: ["id": id],
             responseType: String.self
         )
 
@@ -42,8 +37,8 @@ class WPPageListViewModel: ObservableObject {
             switch result {
             case .success(let jsonString):
                 let data = Data(jsonString.utf8)
-                let page = try JSONDecoder().decode(ListPagesResponse.self, from: data)
-                pages = .loaded(page.listPages)
+                let pages = try JSONDecoder().decode(ListPagesResponse.self, from: data)
+                self.pages = .loaded(pages.listPages)
                 
             case .failure(let error):
                 print(error)
@@ -53,16 +48,3 @@ class WPPageListViewModel: ObservableObject {
         }
     }
 }
-/*
- document: """
-     query GetPage {
-       getPage(id: 5643) {
-         id
-         date
-         date_gmt
-         title
-         content
-       }
-     }
-     """
- */

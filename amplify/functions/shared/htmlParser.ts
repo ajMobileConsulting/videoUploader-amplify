@@ -17,18 +17,19 @@ interface BlockQuote {
 export function parseHTMLContent(html: string): ParsedContentObject {
     const $ = cheerio.load(html);
 
-    const figure = $("figure").text()
-    const list: ListItem[] = $('ul li')
+    const figure = $('figure img').attr('src') ?? undefined;
+    const list: ListItem[] = $('ul.wp-block-list li')
         .map((_, el) => ({ text: $(el).text().trim() }))
         .get();
 
-    const blockQuotes: BlockQuote[] = $('blockquote p')
+    const blockQuotes: BlockQuote[] = $('blockquote.wp-block-quote p')
         .map((_, el) => ({ text: $(el).text().trim() }))
         .get();
 
-    return {
-        figure: figure,
-        list: list,
-        blockQuotes: []
-    };
+    const result: ParsedContentObject = {};
+    if (figure) result.figure = figure;
+    if (list) result.list = list
+    if (blockQuotes) result.blockQuotes = blockQuotes
+
+    return result;
 }

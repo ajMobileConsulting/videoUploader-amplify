@@ -13,6 +13,7 @@
 		50176C912E971BB6008CFCBA /* AWSS3StoragePlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 50176C902E971BB6008CFCBA /* AWSS3StoragePlugin */; };
 		50176C932E971BB6008CFCBA /* Amplify in Frameworks */ = {isa = PBXBuildFile; productRef = 50176C922E971BB6008CFCBA /* Amplify */; };
 		50176C962E971BF9008CFCBA /* Authenticator in Frameworks */ = {isa = PBXBuildFile; productRef = 50176C952E971BF9008CFCBA /* Authenticator */; };
+		505737DF2EA45E320076B2C9 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = 505737DE2EA45E320076B2C9 /* SwiftSoup */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,6 +68,7 @@
 				501371EC2E98B1B10078B521 /* AWSDataStorePlugin in Frameworks */,
 				50176C8F2E971BB6008CFCBA /* AWSCognitoAuthPlugin in Frameworks */,
 				50176C912E971BB6008CFCBA /* AWSS3StoragePlugin in Frameworks */,
+				505737DF2EA45E320076B2C9 /* SwiftSoup in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -141,6 +143,7 @@
 				50176C922E971BB6008CFCBA /* Amplify */,
 				50176C952E971BF9008CFCBA /* Authenticator */,
 				501371EB2E98B1B10078B521 /* AWSDataStorePlugin */,
+				505737DE2EA45E320076B2C9 /* SwiftSoup */,
 			);
 			productName = "videoUploader-amplify";
 			productReference = 50176C5F2E971A73008CFCBA /* videoUploader-amplify.app */;
@@ -227,6 +230,7 @@
 			packageReferences = (
 				50176C8B2E971BB6008CFCBA /* XCRemoteSwiftPackageReference "amplify-swift" */,
 				50176C942E971BF9008CFCBA /* XCRemoteSwiftPackageReference "amplify-ui-swift-authenticator" */,
+				505737DD2EA45E320076B2C9 /* XCRemoteSwiftPackageReference "SwiftSoup" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 50176C602E971A73008CFCBA /* Products */;
@@ -668,6 +672,14 @@
 				minimumVersion = 1.2.3;
 			};
 		};
+		505737DD2EA45E320076B2C9 /* XCRemoteSwiftPackageReference "SwiftSoup" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scinfu/SwiftSoup";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -700,6 +712,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 50176C942E971BF9008CFCBA /* XCRemoteSwiftPackageReference "amplify-ui-swift-authenticator" */;
 			productName = Authenticator;
+		};
+		505737DE2EA45E320076B2C9 /* SwiftSoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 505737DD2EA45E320076B2C9 /* XCRemoteSwiftPackageReference "SwiftSoup" */;
+			productName = SwiftSoup;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -8,4 +8,5 @@ public struct Page: Embeddable {
   var date_gmt: String?
   var title: String?
   var content: String?
+  var status: PageStatus?
 }

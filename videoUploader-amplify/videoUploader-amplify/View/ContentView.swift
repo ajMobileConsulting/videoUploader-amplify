@@ -34,6 +34,14 @@ struct ContentView: View {
                     }
                     .tag(1)
             }
+            
+            NavigationStack {
+                WPPageList()
+            }
+            .tabItem {
+                Label("Pages", systemImage: "house")
+            }
+            .tag(2)
 
             NavigationStack {
                 AccountView()
@@ -41,10 +49,10 @@ struct ContentView: View {
                 .tabItem {
                     Label("Account", systemImage: "person.crop.circle.fill")
                 }
-                .tag(2)
+                .tag(3)
         }
 //        .task {
-//            await PageViewModel().fetchPage(id: "5643")
+//            await WPPageViewModel().fetchPage(id: "5643")
 //        }
     }
 }

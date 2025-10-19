@@ -24,7 +24,6 @@ extension String {
             .withFullTime,
             .withDashSeparatorInDate,
             .withColonSeparatorInTime,
-            // ⚠️ NO `.withTimeZone` — allows missing 'Z'
         ]
 
         guard let date = formatter.date(from: normalized) else {

@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+enum LoadingState<T: Decodable> {
+    case idle
+    case loading
+    case loaded(T)
+    case error(String)
+}

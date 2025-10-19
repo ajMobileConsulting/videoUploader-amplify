@@ -10,6 +10,7 @@ extension Page {
     case date_gmt
     case title
     case content
+    case status
   }
   
   public static let keys = CodingKeys.self
@@ -26,7 +27,8 @@ extension Page {
       .field(page.date, is: .optional, ofType: .string),
       .field(page.date_gmt, is: .optional, ofType: .string),
       .field(page.title, is: .optional, ofType: .string),
-      .field(page.content, is: .optional, ofType: .string)
+      .field(page.content, is: .optional, ofType: .string),
+      .field(page.status, is: .optional, ofType: .enum(type: PageStatus.self))
     )
     }
 }

@@ -25,3 +25,8 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 This library is licensed under the MIT-0 License. See the LICENSE file.
 
 `npx ampx generate graphql-client-code --format modelgen --model-target swift`
+
+## Docs
+
+- [Overview](docs/OVERVIEW.md) - what it is and its status
+- [Roadmap](docs/ROADMAP.md) - no active work
